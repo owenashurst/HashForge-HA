@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.12
+
+- Coming back to a page is much quicker, above all on a phone. The page now retries several times a
+  second for the first moments after you return, where it used to give up trying quickly and wait five
+  seconds between attempts.
+- "Reconnecting…" is now a small notice at the foot of the screen. The figures stay readable behind it,
+  and it does not appear at all when the page gets straight back.
+- A page left in the background is kept for 30 minutes (was 3), stops refreshing while nobody is
+  looking, and shows fresh figures the moment you return.
+
 ## 0.1.11
 
 - The hashrate chart is redrawn so it can be read on a phone: its labels no longer shrink with the
