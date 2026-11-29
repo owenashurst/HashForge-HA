@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.9
+
+- Fixes "duplicate share" rejections that some miners (seen with Braiins OS) still had after each
+  difficulty change. Work sent again after a change now carries a job number of its own, so the miner
+  cannot mistake it for work it already has.
+- Fixes "low difficulty" rejections in the first second after a fast miner connects. Shares still on
+  their way from any difficulty replaced in the last 30 seconds are now accepted, not only from the one
+  before the latest change.
+- A miner's difficulty is steadier. It is no longer changed when the share rate is off target by no
+  more than chance explains; a real change in the miner's speed is still followed.
+
 ## 0.1.8
 
 - Every line in the app's log now starts with the service that wrote it: `[HashForge]`, `[Bitcoin]`,
