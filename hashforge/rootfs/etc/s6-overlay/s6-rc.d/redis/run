@@ -4,6 +4,7 @@ set -euo pipefail
 
 # shellcheck source=options.sh
 source /usr/local/lib/hashforge/options.sh
+label_output "Redis"
 
 exec s6-setuidgid redis redis-server \
     --bind 127.0.0.1 \

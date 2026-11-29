@@ -4,6 +4,7 @@ set -euo pipefail
 
 # shellcheck source=options.sh
 source /usr/local/lib/hashforge/options.sh
+label_output "HashForge"
 
 /usr/local/lib/hashforge/wait-for-services.sh
 

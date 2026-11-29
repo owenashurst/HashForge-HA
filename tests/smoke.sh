@@ -97,4 +97,12 @@ done
 logs="$(docker logs "$name" 2>&1)"
 grep --quiet "Restoring the pool's database" <<< "$logs" || fail "the database dump was not restored"
 
+# All four services share one log, so every line must say which of them wrote it.
+for service in HashForge Bitcoin PostgreSQL Redis; do
+    grep --quiet "^\[${service}\] " <<< "$logs" || fail "nothing in the log is marked as coming from ${service}"
+done
+# The container's own start-up and shut-down lines come from s6, which is not one of the services.
+unmarked="$(grep --invert-match --extended-regexp '^(\[(HashForge|Bitcoin|PostgreSQL|Redis)\] |s6-rc: |/package/admin/s6-overlay/|/run/s6/|$)' <<< "$logs" || true)"
+[ -z "$unmarked" ] || fail "some log lines do not say which service wrote them: $(head -n 5 <<< "$unmarked")"
+
 echo "Smoke test passed"

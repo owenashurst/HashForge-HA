@@ -5,6 +5,7 @@ set -euo pipefail
 
 # shellcheck source=options.sh
 source /usr/local/lib/hashforge/options.sh
+label_output "Bitcoin"
 
 if ! uses_bundled_node; then
     log "Using the Bitcoin node at $(option external_node_rpc_url); the bundled node stays off"

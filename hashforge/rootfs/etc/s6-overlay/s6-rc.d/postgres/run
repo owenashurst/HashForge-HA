@@ -4,6 +4,7 @@ set -euo pipefail
 
 # shellcheck source=options.sh
 source /usr/local/lib/hashforge/options.sh
+label_output "PostgreSQL"
 
 exec s6-setuidgid postgres postgres \
     -D "$HASHFORGE_DATA/postgres" \

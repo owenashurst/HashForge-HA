@@ -10,13 +10,24 @@ HASHFORGE_DATA="${HASHFORGE_DATA:-/data}"
 # Rebuilt on every start, so nothing secret in it outlives the container.
 HASHFORGE_RUN="${HASHFORGE_RUN:-/run/hashforge}"
 
+# Every service writes to the app's one log, so each line starts with the name of whoever wrote it.
+# The app's own messages say HashForge, unless label_output has already taken over naming the lines.
+HASHFORGE_LOG_PREFIX="${HASHFORGE_LOG_PREFIX-[HashForge] }"
+
 log() {
-    echo "[hashforge] $*"
+    echo "${HASHFORGE_LOG_PREFIX}$*"
 }
 
 fail() {
-    echo "[hashforge] ERROR: $*" >&2
+    echo "${HASHFORGE_LOG_PREFIX}ERROR: $*" >&2
     exit 1
+}
+
+# Puts "[name] " in front of every line this script, and the program it becomes, writes from here on.
+# The program still replaces the script, so the service manager's signals reach it directly.
+label_output() {
+    exec > >(exec sed --unbuffered "s/^/[$1] /") 2>&1
+    export HASHFORGE_LOG_PREFIX=""
 }
 
 # Prints an option's value, or the fallback when the option is missing, null or blank.
