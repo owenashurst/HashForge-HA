@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.11
+
+- The hashrate chart is redrawn so it can be read on a phone: its labels no longer shrink with the
+  screen, and tapping or hovering anywhere on it shows the nearest reading.
+- The chart marks when each block was found and when the best share came in.
+- New "Chance of a block" figures on every pool's and every miner's page, worked out from its live
+  hashrate and the network's difficulty: per block, per day, per month, per year, and the average wait.
+- New Calculator page that gives the same figures for any hashrate you type in.
+- A tidier header on phones, and the figure tiles sit two to a row.
+
 ## 0.1.10
 
 - Fixes the "duplicate share" rejections that 0.1.9 did not cure, found by recording what a Braiins OS
