@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.10
+
+- Fixes the "duplicate share" rejections that 0.1.9 did not cure, found by recording what a Braiins OS
+  miner really sends. A miner is never sent the same work twice: when its difficulty changes it gets a
+  new job of its own, and every job now differs from every other, so repeated work is impossible.
+- Fixes the same work being credited twice when two jobs between blocks happened to be identical.
+- A share is judged by the difficulty its own job was sent with, so shares still on their way when the
+  difficulty changes are accepted.
+- A miner's difficulty is always sent together with a job. Some miners take no notice of it otherwise,
+  which could push their difficulty far too high.
+
 ## 0.1.9
 
 - Fixes "duplicate share" rejections that some miners (seen with Braiins OS) still had after each
