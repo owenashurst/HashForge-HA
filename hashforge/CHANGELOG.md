@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.8
+
+- Every line in the app's log now starts with the service that wrote it: `[HashForge]`, `[Bitcoin]`,
+  `[PostgreSQL]` or `[Redis]`.
+- The pool's log says when work goes out to miners and why: when the node announces a block, when the
+  pool's own check finds one, when the pool finds a block itself, and at each routine refresh between
+  blocks (every 30 seconds).
+
 ## 0.1.7
 
 - A pool you stop on the pool's admin page now stays stopped, through restarts and updates, until you
