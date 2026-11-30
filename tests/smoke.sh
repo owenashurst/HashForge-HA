@@ -60,6 +60,13 @@ grep --quiet '"solo"' <<< "$pools" || fail "the solo pool is missing from /api/p
 grep --quiet '"pplns"' <<< "$pools" || fail "the PPLNS pool is missing from /api/pools: $pools"
 grep --quiet '"prop"' <<< "$pools" && fail "the proportional pool is listed although it is switched off: $pools"
 
+# Apps read the pool's version from its API and compare it with the version Home Assistant lists, so the
+# two must be the same number: the app's version is raised together with HashForge's own.
+listed="$(sed -n 's/^version: *"\(.*\)"$/\1/p' hashforge/config.yaml)"
+reported="$(curl --silent --fail --max-time 10 "http://127.0.0.1:${web_port}/api/version")" || fail "the pool did not report its version"
+grep --quiet "\"version\":\"${listed}\"" <<< "$reported" \
+    || fail "config.yaml lists version ${listed} but the pool reports ${reported}; raise both together"
+
 home="$(curl --silent --fail --max-time 10 "http://127.0.0.1:${web_port}/")" || fail "the home page did not load"
 grep --quiet '<base href="/"' <<< "$home" || fail "the home page is not based at the root when opened directly"
 

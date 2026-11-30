@@ -78,6 +78,20 @@ jobs:
           echo "commit=${commit}" >> "$GITHUB_OUTPUT"
           echo "Building HashForge at ${commit}" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Check HashForge is the same version as the app
+        env:
+          COMMIT: ${{ steps.pool.outputs.commit }}
+          VERSION: ${{ steps.normalize.outputs.version }}
+        # The pool reports the version written in its own source, and apps compare that with the version
+        # Home Assistant lists. Publishing one number over the other would tell them the wrong thing.
+        run: |
+          source="https://raw.githubusercontent.com/owenashurst/HashForge/${COMMIT}/Directory.Build.props"
+          pool="$(curl --silent --show-error --fail --location "$source" | sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p')"
+          if [ "$pool" != "$VERSION" ]; then
+            echo "::error::The app is version '${VERSION}' but HashForge at ${COMMIT} is '${pool}'. Raise both together."
+            exit 1
+          fi
+
       - name: Prepare the build matrix
         id: matrix
         uses: home-assistant/builder/actions/prepare-multi-arch-matrix@2026.09.0
