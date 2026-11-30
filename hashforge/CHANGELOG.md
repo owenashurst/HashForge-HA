@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.13
+
+- The hashrate shown is now the average of the last 5 minutes (was 10), so it follows your miners more
+  closely. To keep it steady over the shorter period, miners are asked for about 20 shares a minute
+  (was 12); you will see each miner's difficulty settle a little lower than before.
+- For apps that read the pool's API: hashrate over the last 1, 5 and 10 minutes for the pool, each
+  address and each worker; the difficulty each worker is mining at and when it connected; and the
+  HashForge version, at `/api/version`.
+- The version is shown at the foot of every page.
+
 ## 0.1.12
 
 - Coming back to a page is much quicker, above all on a phone. The page now retries several times a
