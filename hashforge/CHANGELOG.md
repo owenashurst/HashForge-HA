@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.14
+
+- A miner's difficulty is now always a whole number once it is 1 or more. Some miners drop the fraction
+  from the difficulty they are given, which had the odd share rejected as "low difficulty" (about one in
+  several thousand). Difficulties below 1, for very small miners, are unchanged.
+
 ## 0.1.13
 
 - The hashrate shown is now the average of the last 5 minutes (was 10), so it follows your miners more
