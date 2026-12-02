@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.15
+
+- An address you look up on a pool's page is now saved in your browser and listed under "Find a miner",
+  so you do not have to enter it again. Each one has a Remove button. The list is kept in your browser
+  only, per pool; the pool itself stores none of it.
+
 ## 0.1.14
 
 - A miner's difficulty is now always a whole number once it is 1 or more. Some miners drop the fraction
