@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.16
+
+- Home screen widgets for umbrelOS. Nothing changes for Home Assistant: this release keeps the app on
+  the same version as the pool.
+
 ## 0.1.15
 
 - An address you look up on a pool's page is now saved in your browser and listed under "Find a miner",
