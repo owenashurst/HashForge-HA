@@ -81,6 +81,23 @@ Setting **External node block announcements** to your node's ZeroMQ address (`zm
 `bitcoin.conf`) lets miners switch to a new block the instant it arrives. Without it the pool checks for
 new blocks every few seconds instead.
 
+### Notifications on your phone
+
+The pool can send a message when it finds a block or a pool sets a new best share. Set **Discord
+webhook** for Discord, or **Webhook** to have the pool post to Home Assistant itself, so an automation
+can notify your phone.
+
+1. In Home Assistant, create an automation with a **Webhook** trigger and copy its ID.
+2. Set the app's **Webhook** option to `http://homeassistant:8123/api/webhook/` followed by that ID. (If
+   you have set up SSL in Home Assistant itself, use its `https://` address instead.)
+3. In the automation, use `{{ trigger.json.message }}` as the text of a notification. The message also
+   arrives as separate fields (`event`, `pool`, `address`, `worker`, `block`, `share`) to build on.
+
+To hear about your own machines only, list your addresses under **Announce best shares only for these
+addresses**, and turn on **Announce each worker's best shares** to be told whenever one of your machines
+beats its own record. Blocks are always announced, whoever finds them. These choices apply to Discord and
+the webhook alike.
+
 ## Backups
 
 The app is included in Home Assistant backups while it keeps running. A backup holds the pool's records

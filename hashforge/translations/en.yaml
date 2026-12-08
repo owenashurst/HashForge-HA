@@ -114,14 +114,38 @@ configuration:
     name: Discord webhook
     description: A Discord webhook address to post to when something notable happens. Leave unset for no messages.
   discord_notify_block_found:
-    name: Announce blocks on Discord
-    description: Post a message when the pool finds a block. On by default.
+    name: Announce blocks
+    description: Send a message to Discord and to the webhook when the pool finds a block. On by default.
   discord_notify_best_share:
-    name: Announce best shares on Discord
-    description: Post a message when a pool beats its best share so far. On by default.
+    name: Announce pool best shares
+    description: Send a message to Discord and to the webhook when a pool beats its best share so far. On by default.
   discord_best_share_cooldown_seconds:
     name: Best-share message cooldown (seconds)
-    description: At most one best-share message per pool in this many seconds. Defaults to 60.
+    description: At most one best-share message per pool, and per worker, in this many seconds. Defaults to 60.
+  webhook_url:
+    name: Webhook
+    description: >-
+      An address the pool posts each message to as JSON, for an automation to act on. For a Home Assistant
+      webhook trigger use http://homeassistant:8123/api/webhook/ followed by the webhook's ID. Leave unset
+      for none.
+  webhook_secret:
+    name: Webhook secret
+    description: >-
+      Optional. When set, each post carries an X-HashForge-Signature header, so a receiver that checks it
+      knows the message came from this pool. Home Assistant does not check it.
+  notify_addresses:
+    name: Announce best shares only for these addresses
+    description: >-
+      Bitcoin addresses whose best shares are sent to Discord and the webhook. Leave empty for every
+      address. Blocks are always announced, whoever finds them.
+  notify_worker_best_share:
+    name: Announce each worker's best shares
+    description: >-
+      Also send a message when any single worker beats its own best share, not only when a pool as a whole
+      does. Off by default. Combine with the addresses above to hear about your own machines only.
+  notify_worker_best_share_min_difficulty:
+    name: Smallest worker best share to announce
+    description: Worker records below this difficulty are not announced, which keeps a machine that has just connected quiet. Defaults to 0.
   external_node_rpc_url:
     name: External node address
     description: >-

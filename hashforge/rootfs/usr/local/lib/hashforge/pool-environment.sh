@@ -101,6 +101,12 @@ notifications() {
     setting Notifications__NotifyBlockFound "$(option discord_notify_block_found true)"
     setting Notifications__NotifyBestShare "$(option discord_notify_best_share true)"
     setting Notifications__BestShareCooldownSeconds "$(option discord_best_share_cooldown_seconds 60)"
+    setting Notifications__WebhookUrl "$(option webhook_url)"
+    setting Notifications__WebhookSecret "$(option webhook_secret)"
+    # The pool reads its list of addresses as one comma-separated setting.
+    setting Notifications__NotifyAddresses "$(option_list notify_addresses | paste -sd, -)"
+    setting Notifications__NotifyWorkerBestShare "$(option notify_worker_best_share false)"
+    setting Notifications__WorkerBestShareMinDifficulty "$(option notify_worker_best_share_min_difficulty 0)"
     setting Notifications__SenderName "$(option brand_name HashForge)"
 }
 

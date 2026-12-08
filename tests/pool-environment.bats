@@ -235,6 +235,38 @@ setting() {
     [ ! -e "$output_dir/Web__ApiAllowedOrigins__0" ]
 }
 
+@test "GIVEN_PoolEnvironment_WHEN_NoNotificationOptionsAreSet_THEN_NoWebhookAndEveryAddressIsAnnounced" {
+    run bash "$script" "$output_dir"
+
+    [ "$status" -eq 0 ]
+    [ "$(setting Notifications__WebhookUrl)" = "" ]
+    [ "$(setting Notifications__WebhookSecret)" = "" ]
+    [ "$(setting Notifications__NotifyAddresses)" = "" ]
+    [ "$(setting Notifications__NotifyWorkerBestShare)" = "false" ]
+    [ "$(setting Notifications__WorkerBestShareMinDifficulty)" = "0" ]
+}
+
+@test "GIVEN_PoolEnvironment_WHEN_WebhookOptionsAreSet_THEN_TheyReachThePool" {
+    options '{"webhook_url": "http://homeassistant:8123/api/webhook/abc", "webhook_secret": "s3cret #1", "notify_worker_best_share": true, "notify_worker_best_share_min_difficulty": 1000000}'
+
+    run bash "$script" "$output_dir"
+
+    [ "$status" -eq 0 ]
+    [ "$(setting Notifications__WebhookUrl)" = "http://homeassistant:8123/api/webhook/abc" ]
+    [ "$(setting Notifications__WebhookSecret)" = "s3cret #1" ]
+    [ "$(setting Notifications__NotifyWorkerBestShare)" = "true" ]
+    [ "$(setting Notifications__WorkerBestShareMinDifficulty)" = "1000000" ]
+}
+
+@test "GIVEN_PoolEnvironment_WHEN_NotifyAddressesAreListed_THEN_ThePoolGetsThemAsOneCommaSeparatedSetting" {
+    options '{"notify_addresses": ["bc1qaaaaaaaaaaaaaaaa", "", "bc1qbbbbbbbbbbbbbbbb"]}'
+
+    run bash "$script" "$output_dir"
+
+    [ "$status" -eq 0 ]
+    [ "$(setting Notifications__NotifyAddresses)" = "bc1qaaaaaaaaaaaaaaaa,bc1qbbbbbbbbbbbbbbbb" ]
+}
+
 @test "GIVEN_PoolEnvironment_WHEN_NoOutputDirectoryIsGiven_THEN_ItFailsWithUsage" {
     run bash "$script"
 
