@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.18
+
+- umbrelOS users can now set the notifications from the app's own settings screen. Nothing changes for
+  Home Assistant: this release keeps the app on the same version as the pool.
+
 ## 0.1.17
 
 - Notifications can now go to a **Webhook** as well as Discord, so a Home Assistant automation can send
