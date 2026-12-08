@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.17
+
+- Notifications can now go to a **Webhook** as well as Discord, so a Home Assistant automation can send
+  a message to your phone when a block is found or a best share is set. The message arrives as ready-made
+  text and as separate fields. See "Notifications on your phone" in the documentation.
+- Choose whose best shares are announced: list your addresses under **Announce best shares only for these
+  addresses**. Blocks are always announced.
+- New, and off by default: **Announce each worker's best shares**, to be told when any single machine beats
+  its own record, with a setting for the smallest one worth a message.
+
 ## 0.1.16
 
 - Home screen widgets for umbrelOS. Nothing changes for Home Assistant: this release keeps the app on
